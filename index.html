@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>夜市接接樂</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <header id="hud">
+      <span>分數 <b id="score">0</b></span>
+      <span>關卡 <b id="level">1</b></span>
+      <span id="lives">❤️❤️❤️</span>
+      <button id="muteBtn" aria-label="音效開關">🔊</button>
+      <button id="pauseBtn" aria-label="暫停">⏸</button>
+    </header>
+    <div id="stage">
+      <canvas id="game"></canvas>
+      <div id="toast" aria-live="polite"></div>
+      <section id="menu">
+        <h1>夜市接接樂</h1>
+        <p id="message">接住小吃，閃開炸彈。<br>滑鼠、手指或 ← → 移動，P 暫停。</p>
+        <p>🧲 磁鐵　🛡️ 護盾　🐢 慢動作　❤️ 補血</p>
+        <div id="modes">
+          <button data-mode="easy">簡單</button>
+          <button data-mode="normal" class="on">普通</button>
+          <button data-mode="hard">困難</button>
+        </div>
+        <button id="startBtn">開始遊戲</button>
+        <p>最高分 <b id="best">0</b></p>
+        <ul id="achievements"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

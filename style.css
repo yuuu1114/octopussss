@@ -1,0 +1,45 @@
+:root { --night:#1d2148; --sky:#343b7a; --lamp:#ffb627; --red:#e8463c; --paper:#fff6e0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  height: 100vh; height: 100dvh;
+  display: flex; justify-content: center;
+  background: var(--night); color: var(--paper);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  user-select: none; overflow: hidden;
+}
+#app { width: 100%; height: 100%; display: flex; flex-direction: column; }
+#hud { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; }
+button {
+  font: inherit; font-weight: 700; cursor: pointer;
+  border: 0; border-radius: 8px; padding: 8px 14px;
+  background: var(--paper); color: var(--night);
+}
+button:active { transform: scale(.94); }
+button:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+#hud button { padding: 4px 8px; }
+#stage { position: relative; flex: 1; min-height: 0; border-top: 6px dashed var(--lamp); }
+canvas { display: block; width: 100%; height: 100%; background: var(--sky); touch-action: none; }
+#menu {
+  position: absolute; inset: 0; overflow-y: auto; padding: 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  text-align: center; background: rgba(29,33,72,.94);
+}
+#menu[hidden] { display: none; }
+h1 { font-size: 2.4rem; color: var(--lamp); text-shadow: 3px 3px 0 var(--red); }
+#modes button.on { background: var(--lamp); }
+#startBtn { background: var(--red); color: #fff; font-size: 1.3rem; padding: 12px 40px; }
+#achievements { list-style: none; font-size: .9rem; line-height: 1.8; }
+#achievements li { opacity: .45; }
+#achievements li.done { opacity: 1; color: var(--lamp); }
+#toast {
+  position: absolute; top: 18%; width: 100%; text-align: center; pointer-events: none;
+  font-size: 1.6rem; font-weight: 900; color: var(--lamp); opacity: 0;
+  text-shadow: 2px 2px 0 var(--night); z-index: 1;
+}
+#toast.show { animation: pop 1.2s ease-out; }
+@keyframes pop {
+  0% { opacity: 0; transform: scale(.5); }
+  20% { opacity: 1; transform: scale(1.15); }
+  80% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; }
+}
